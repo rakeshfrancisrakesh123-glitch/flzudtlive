@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Flash USDT Generator - Learn & Buy Flash USDT at Lowest Cost</title>
+    <meta name="description" content="Learn how to generate Flash USDT and buy at the lowest market prices. Complete tutorials for ERC-20, TRC-20 & BEP-20 Flash USDT generation.">
+    <meta name="keywords" content="flash usdt, generate usdt, buy flash usdt, usdt generator, erc-20 usdt, trc-20 usdt, bep-20 usdt">
+    <!-- Tether favicon (official USDT logo) -->
+    <link rel="icon" type="image/svg+xml" href="https://cryptologos.cc/logos/tether-usdt-logo.svg?v=040">
+    <link rel="alternate icon" href="https://cryptologos.cc/logos/tether-usdt-logo.svg?v=040">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.5; color: #1e293b; background-color: #f8fafc; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .btn { padding: 10px 20px; border-radius: 12px; font-weight: 600; text-decoration: none; transition: all 0.3s; display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer; border: none; }
+        .btn-primary { background: linear-gradient(135deg, #10b981, #34d399); color: white; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .btn-primary:hover { transform: translateY(-3px); }
+        .btn-secondary { background: white; color: #10b981; border: 2px solid #10b981; }
+        .btn-accent { background: #f59e0b; color: white; }
+        
+        .notification { position: fixed; top: 20px; right: 20px; padding: 16px 24px; background: #00b894; color: white; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); transform: translateX(150%); transition: transform 0.3s ease; z-index: 1001; font-weight: 500; }
+        .notification.show { transform: translateX(0); }
+        .notification.error { background: #ff2644; }
+        
+        /* Logo styling in navbar - Text + Tether logo icon */
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: auto;
+            margin-left: 20px;
+        }
+        .nav-logo .logo-icon {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            display: block;
+        }
+        .nav-logo .logo-text {
+            font-weight: 800;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.3px;
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            .nav-logo .logo-text { font-size: 0.95rem; }
+            .nav-logo { margin-left: 10px; }
+            .nav-logo .logo-icon { width: 24px; height: 24px; }
+        }
+        
+        .nav-tabs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; background: white; padding: 12px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.98); }
+        .tab-btn { padding: 8px 20px; border-radius: 40px; background: transparent; border: none; font-weight: 600; cursor: pointer; transition: all 0.2s; color: #64748b; font-size: 0.9rem; }
+        .tab-btn.active { background: #10b981; color: white; }
+        .tab-page { display: none; animation: fadeIn 0.3s ease; }
+        .tab-page.active-page { display: block; }
+        @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+        @media (max-width: 768px) { .tab-btn { padding: 6px 12px; font-size: 0.75rem; } }
+        
+        /* LEARN PAGE STYLES */
+        .learn-header { padding: 60px 0; background: linear-gradient(135deg, #f0fdf4, #ecfdf5); text-align: center; }
+        .step-card { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin-bottom: 25px; border-left: 4px solid #10b981; position: relative; }
+        .step-number { position: absolute; top: -15px; left: -15px; width: 40px; height: 40px; background: linear-gradient(135deg, #10b981, #34d399); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+        .code-block { background: #1e293b; color: #e2e8f0; border-radius: 8px; padding: 15px; overflow-x: auto; font-family: monospace; margin: 15px 0; }
+        .warning-note { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .success-note { background: #d1fae5; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .networks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin: 40px 0; }
+        .network-card { background: white; border-radius: 12px; padding: 25px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .faq-item { background: white; border-radius: 12px; padding: 20px; margin-bottom: 15px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .faq-question { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s; color: #64748b; }
+        .faq-item.active .faq-answer { max-height: 300px; margin-top: 15px; }
+        
+        /* ERC-20 PAGE STYLES */
+        :root { --erc-primary: #2775ca; --erc-primary-dark: #1c5aa3; --erc-border: #c2d6f0; }
+        .slider-container { max-width: 600px; margin: 30px auto; padding: 25px; background: white; border-radius: 14px; border: 2px solid var(--erc-border); box-shadow: 0 8px 20px rgba(39,117,202,0.15); }
+        .amount-display { font-size: 20px; font-weight: 700; color: var(--erc-primary); background: #f0f7ff; padding: 12px 24px; border-radius: 14px; display: inline-block; }
+        .slider { -webkit-appearance: none; width: 100%; height: 8px; border-radius: 4px; background: #e0e0e0; margin: 20px 0; }
+        .slider::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--erc-primary); cursor: pointer; border: 3px solid white; }
+        .fee-display { background: #f8fbff; border-radius: 14px; padding: 16px; text-align: center; margin-top: 20px; }
+        .validity-badge { background: linear-gradient(135deg, #00b894, #00a085); color: white; padding: 8px 16px; border-radius: 999px; display: inline-block; font-size: 12px; margin-top: 10px; }
+        .wallet-input { width: 100%; padding: 16px; border: 2px solid var(--erc-border); border-radius: 14px; font-size: 16px; text-align: center; font-family: monospace; }
+        .exchange-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; background: #f8fbff; border-radius: 14px; padding: 20px; margin: 20px auto; max-width: 880px; }
+        .exchange-item { background: white; border: 1px solid var(--erc-border); border-radius: 12px; padding: 12px; text-align: center; transition: transform 0.2s; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .exchange-item img { width: 32px; height: 32px; object-fit: contain; }
+        .exchange-item:hover { transform: translateY(-3px); }
+        .transaction-page, .track-transaction { background: white; border-radius: 14px; padding: 24px; margin: 30px auto; max-width: 700px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: none; border: 2px solid var(--erc-border); }
+        .transaction-detail { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #e2e8f0; }
+        .info-box { background: #f8fbff; border: 2px solid var(--erc-border); border-radius: 14px; padding: 24px; margin: 20px auto; max-width: 880px; }
+        .warning-box { margin: 20px auto; padding: 16px; background: #fef3c7; border: 3px solid var(--erc-primary); border-radius: 14px; text-align: center; max-width: 600px; }
+        .help-box { margin-top: 30px; padding: 20px; background: #f8fbff; border: 2px dashed var(--erc-border); border-radius: 14px; max-width: 600px; margin: 20px auto; text-align: center; }
+        
+        /* BEP-20 PAGE STYLES */
+        .bep-primary { color: #F0B90B; }
+        .bep-bg { background: #fef9e6; }
+        .network-badge { background: linear-gradient(135deg, #F0B90B, #B38F00); color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px; display: inline-block; margin-left: 8px; }
+        
+        /* TRC-20 PAGE STYLES */
+        .pricing-grid { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 16px; 
+            margin: 30px 0; 
+        }
+        @media (max-width: 768px) {
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .card { background: white; border-radius: 14px; padding: 20px; text-align: center; cursor: pointer; border: 2px solid #ffd0d8; transition: all 0.2s; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .card.selected { border-color: #ff2644; background: #fff2f4; transform: translateY(-3px); }
+        .card h3 { color: #d1002e; margin-bottom: 8px; font-size: 1.1rem; }
+        
+        /* Chat Styles */
+        .chat-container { max-width: 800px; margin: 0 auto; background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .chat-header { background: linear-gradient(135deg, #10b981, #34d399); color: white; padding: 15px; text-align: center; position: relative; }
+        .online-indicator { position: absolute; top: 15px; right: 15px; display: flex; align-items: center; gap: 5px; font-size: 0.85rem; }
+        .online-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16,185,129,0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(16,185,129,0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+        .chat-messages { height: 350px; overflow-y: auto; padding: 15px; background: #f9fafb; display: flex; flex-direction: column; gap: 12px; }
+        .message { display: flex; gap: 8px; animation: fadeInMsg 0.3s ease; }
+        .message.user-message { flex-direction: row-reverse; }
+        .message-avatar { width: 35px; height: 35px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #34d399); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0; }
+        .message-content { background: #e2e8f0; padding: 10px 12px; border-radius: 16px; max-width: 70%; }
+        .user-message .message-content { background: linear-gradient(135deg, #10b981, #34d399); color: white; }
+        .message-sender { font-weight: 600; font-size: 0.85rem; margin-bottom: 4px; }
+        .message-time { font-size: 0.7rem; opacity: 0.7; margin-left: 8px; }
+        .chat-input { display: flex; padding: 12px; gap: 8px; border-top: 1px solid #e2e8f0; background: white; }
+        .chat-input input { flex: 1; padding: 10px 15px; border-radius: 40px; border: 1px solid #cbd5e1; outline: none; }
+        .chat-input button { background: linear-gradient(135deg, #10b981, #34d399); color: white; border: none; border-radius: 40px; padding: 0 20px; cursor: pointer; font-weight: 600; }
+        @keyframes fadeInMsg { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        footer { text-align: center; padding: 30px 20px; color: #64748b; border-top: 1px solid #e2e8f0; margin-top: 40px; }
+        .section-header { text-align: center; margin-bottom: 40px; }
+        .section-header h2 { font-size: 2rem; margin-bottom: 12px; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 40px; }
+        .feature-card { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; }
+
+        /* ENHANCED 2ND STEP STYLES (convincing look) */
+        .transaction-page-enhanced {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 28px;
+            margin: 30px auto;
+            max-width: 780px;
+            box-shadow: 0 20px 35px -8px rgba(0,0,0,0.15), 0 5px 10px -4px rgba(0,0,0,0.05);
+            border: 1px solid rgba(39, 117, 202, 0.2);
+            transition: all 0.2s ease;
+        }
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .step-badge {
+            background: #eef2ff;
+            color: #1e4bd2;
+            font-weight: 700;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+        .receipt-card {
+            background: #f9fbfe;
+            border-radius: 20px;
+            padding: 24px;
+            margin: 20px 0 28px;
+            border: 1px solid #e6edf8;
+        }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 12px 0;
+            border-bottom: 1px solid #e2eaf5;
+        }
+        .receipt-row:last-child {
+            border-bottom: none;
+            padding-top: 16px;
+            margin-top: 6px;
+            border-top: 2px dashed #bdd3eb;
+        }
+        .receipt-label {
+            font-weight: 500;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .receipt-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0b1e3a;
+        }
+        .highlight-amount {
+            background: linear-gradient(145deg, #ffffff, #f2f8ff);
+            padding: 8px 18px;
+            border-radius: 40px;
+            border: 1px solid var(--erc-border);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--erc-primary);
+        }
+        .payment-box {
+            background: #f0f9ff;
+            border-radius: 20px;
+            padding: 24px;
+            margin: 28px 0 20px;
+            border-left: 6px solid var(--erc-primary);
+        }
+        .address-copy {
+            background: white;
+            border-radius: 16px;
+            padding: 16px 20px;
+            font-family: 'SF Mono', 'Menlo', monospace;
+            font-size: 0.95rem;
+            border: 1px solid #d9e6f5;
+            word-break: break-all;
+            margin: 16px 0 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .copy-btn {
+            background: none;
+            border: none;
+            color: var(--erc-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 30px;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover { background: #e1edfb; }
+        .qr-container {
+            text-align: center;
+            margin: 16px 0 8px;
+            padding: 16px;
+            background: white;
+            border-radius: 16px;
+            border: 1px dashed #d9e6f5;
+        }
+        .qr-container img {
+            max-width: 180px;
+            height: auto;
+            border-radius: 8px;
+            background: white;
+            padding: 8px;
+        }
+        .qr-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+        .hash-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #dde7f0;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            font-family: monospace;
+            background: white;
+            margin: 16px 0 12px;
+            transition: border 0.2s;
+        }
+        .hash-input:focus {
+            border-color: var(--erc-primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(39,117,202,0.15);
+        }
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+        .btn-large {
+            padding: 14px 28px;
+            font-size: 1rem;
+            border-radius: 40px;
+        }
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #e6f7e6;
+            padding: 10px 18px;
+            border-radius: 40px;
+            color: #0e7146;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        /* Video container */
+        .video-container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: #0f172a;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+        }
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<div class="notification" id="globalNotification">Action completed</div>
+<div class="nav-tabs">
+    <!-- Logo: Tether icon + text -->
+    <div class="nav-logo">
+        <img class="logo-icon" src="https://cryptologos.cc/logos/tether-usdt-logo.svg?v=040" alt="Tether USDT logo">
+        <span class="logo-text">Flash-USDT.org</span>
+    </div>
+    <button class="tab-btn active" data-page="home">🏠 Home</button>
+    <button class="tab-btn" data-page="learn">📘 Learn Flash USDT</button>
+    <button class="tab-btn" data-page="erc20">🔷 Buy ERC-20</button>
+    <button class="tab-btn" data-page="bep20">🟡 Buy BEP-20</button>
+    <button class="tab-btn" data-page="trc20">🔴 Buy TRC-20</button>
+</div>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div id="home-page" class="tab-page active-page">
+    <section style="padding:60px 0; background:linear-gradient(135deg,#f0fdf4,#ecfdf5);">
+        <div class="container">
+            <div style="display:grid; gap:40px; align-items:center; grid-template-columns:1fr 1fr;">
+                <div><h1 style="font-size:2.8rem; background:linear-gradient(135deg,#10b981,#34d399); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Flash USDT</h1><p>Learn how to generate Flash USDT step-by-step and purchase at the most competitive rates.</p><div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;"><button class="btn btn-primary" data-nav="erc20"><i class="fab fa-ethereum"></i> Buy ERC-20</button><button class="btn btn-accent" data-nav="bep20"><i class="fas fa-chain"></i> Buy BEP-20</button><button class="btn btn-accent" data-nav="trc20" style="background:red; border-color:red;"><i class="fas fa-coins"></i> Buy TRC-20</button></div></div>
+                <div style="background:white; border-radius:14px; padding:25px; text-align:center;"><div style="background:#26a17a; width:80px; height:80px; border-radius:50%; margin:0 auto 15px; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold;">USDT</div><button class="btn btn-primary" data-nav="learn"><i class="fas fa-graduation-cap"></i> Learn Step-by-Step</button></div>
+            </div>
+        </div>
+    </section>
+    <section style="padding:70px 0; background:white;"><div class="container"><div class="section-header"><h2>Why Choose Flash USDT?</h2><p>We provide the most comprehensive Flash USDT solutions</p></div><div class="features-grid"><div class="feature-card"><i class="fas fa-dollar-sign" style="font-size:40px; color:#10b981;"></i><h3>Lowest Prices</h3><p>Get Flash USDT at the most competitive rates</p></div><div class="feature-card"><i class="fas fa-shield-alt" style="font-size:40px; color:#10b981;"></i><h3>Secure Transactions</h3><p>All transactions encrypted and secure</p></div><div class="feature-card"><i class="fas fa-bolt" style="font-size:40px; color:#10b981;"></i><h3>Instant Generation</h3><p>Generate Flash USDT instantly</p></div><div class="feature-card"><i class="fas fa-graduation-cap" style="font-size:40px; color:#10b981;"></i><h3>Comprehensive Learning</h3><p>Access detailed tutorials</p></div><div class="feature-card"><i class="fas fa-headset" style="font-size:40px; color:#10b981;"></i><h3>24/7 Support</h3><p>Dedicated support team</p></div><div class="feature-card"><i class="fas fa-network-wired" style="font-size:40px; color:#10b981;"></i><h3>Multi-Network Support</h3><p>ERC-20, TRC-20 & BEP-20</p></div></div></div></section>
+    <section class="live-chat" style="padding:60px 0; background:#f8fafc;"><div class="container"><div class="chat-container"><div class="chat-header"><h3>Live Community Chat</h3><p>Join the conversation with other users</p><div class="online-indicator"><div class="online-dot"></div><span>52 users online</span></div></div><div class="chat-messages" id="chatMessages"></div><div class="chat-input"><input type="text" id="chatInput" placeholder="Type your message here..."><button id="sendChatBtn">Send</button></div></div></div></section>
+</div>
+
+<!-- ===================== LEARN PAGE (FULL ORIGINAL + VIDEO) ===================== -->
+<div id="learn-page" class="tab-page">
+    <section class="learn-header"><div class="container"><h1>Complete Flash USDT Generation Tutorial</h1><p>Learn how to generate Flash USDT tokens on EVM networks step-by-step.</p><div class="difficulty-indicator" style="margin-top:20px;"><span style="background:#f59e0b; padding:5px 12px; border-radius:20px; color:white;">Intermediate Difficulty</span></div><button class="btn btn-accent" data-nav="erc20" style="margin-top:20px;"><i class="fab fa-ethereum"></i> Buy ERC-20 Now</button></div></section>
+    
+    <!-- Video section -->
+    <div class="container">
+        <div class="video-container">
+            <video controls poster="https://cryptologos.cc/logos/tether-usdt-logo.svg?v=040">
+                <source src="oediv.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <p style="text-align:center; margin-top:12px; color:#475569;"><i class="fas fa-play-circle"></i> Watch the full tutorial: How to generate Flash USDT</p>
+    </div>
+
+    <div class="container" style="margin-top:40px;">
+        <div class="step-card"><div class="step-number">1</div><h3>Prerequisites and Setup</h3><p>Before starting, ensure you have: Ethereum wallet (MetaMask recommended), minimum 0.07 ETH for contract deployment, Remix IDE access, basic understanding of smart contracts.</p><div class="warning-note"><i class="fas fa-exclamation-triangle"></i> Always use a separate wallet for testing purposes.</div></div>
+        <div class="step-card"><div class="step-number">2</div><h3>Access Remix Ethereum IDE</h3><p>Go to Remix IDE and create your Flash USDT contract:</p><div class="code-block">1. Visit: https://remix.ethereum.org<br>2. Create new file: USDT.sol<br>3. Set compiler version to: 0.8.30<br>4. Copy the contract code from official source</div><div class="success-note"><i class="fas fa-check"></i> Official Code Source: <a href="https://sites.google.com/view/fusdtcode" target="_blank" style="color:#10b981;">https://sites.google.com/view/fusdtcode</a> (Select All, Copy, Paste in Remix)</div></div>
+        <div class="step-card"><div class="step-number">3</div><h3>Insert and Compile Contract Code</h3><p>Paste the complete contract code into USDT.sol, then compile:</p><div class="code-block">1. Navigate to "Solidity Compiler" tab<br>2. Set compiler version to "0.8.30 +"<br>3. Click "Compile USDT.sol"<br>4. Wait for "Compilation successful" message</div><div class="warning-note">You MUST select Solidity compiler version 0.8.30 or compatible (0.8.30).</div></div>
+        <div class="step-card"><div class="step-number">4</div><h3>Deploy Smart Contract</h3><p>Deploy your compiled contract to the Ethereum network:</p><div class="code-block">1. Navigate to "Deploy & Run Transactions"<br>2. Select Environment: "Injected Web3"<br>3. Connect MetaMask<br>4. Set initial supply (e.g., 50000000 for 50M USDT)<br>5. Click "Transact"</div><div class="warning-note">Deployment cost: $2-$5 depending on network congestion.</div></div>
+        <div class="step-card"><div class="step-number">5</div><h3>Fund and Verify Contract</h3><p>Fund your deployed contract and verify its creation:</p><div class="code-block">1. Send minimum 0.07 ETH to contract address<br>2. Wait for transaction confirmation<br>3. Copy contract address and verify on Etherscan</div></div>
+        <div class="step-card"><div class="step-number">6</div><h3>Mint Flash USDT Tokens</h3><p>Now mint your Flash USDT tokens:</p><div class="code-block">1. Go back to Remix interface<br>2. Click "Start" function in deployed contract<br>3. Set max fee and confirm transaction<br>4. Click "Withdrawal" to pull tokens to wallet</div><div class="success-note"><i class="fas fa-check-circle"></i> After confirmation, wait 2-3 minutes. Your Flash USDT tokens will appear with 180-day validity.</div></div>
+    </div>
+    <div class="container"><h2 class="section-header" style="margin:40px 0 20px;">Supported EVM Networks</h2><div class="networks-grid"><div class="network-card"><i class="fab fa-ethereum fa-2x" style="color:#2775ca;"></i><h3>Ethereum Mainnet</h3><p>Most secure and widely adopted</p><div style="background:#f1f5f9; padding:8px; border-radius:8px;">Gas Fee: $3-$10</div></div><div class="network-card"><i class="fas fa-layer-group fa-2x" style="color:#8247e5;"></i><h3>Polygon</h3><p>Low-cost alternative</p><div style="background:#f1f5f9; padding:8px; border-radius:8px;">Gas Fee: $0.01-$0.10</div></div><div class="network-card"><i class="fas fa-bolt fa-2x" style="color:#F0B90B;"></i><h3>Binance Smart Chain</h3><p>High performance</p><div style="background:#f1f5f9; padding:8px; border-radius:8px;">Gas Fee: $0.10-$0.50</div></div></div></div>
+    <div class="container" style="margin-bottom:60px;"><h2 class="section-header">Frequently Asked Questions</h2><div class="faq-container"><div class="faq-item"><div class="faq-question">What is Flash USDT? <span>+</span></div><div class="faq-answer">Flash USDT is a token generated on EVM networks that mirrors Tether USDT functionality with 180-day validity.</div></div><div class="faq-item"><div class="faq-question">How long do Flash USDT tokens remain visible? <span>+</span></div><div class="faq-answer">Flash USDT tokens remain visible for a minimum of 180 days from purchase date.</div></div><div class="faq-item"><div class="faq-question">What is the minimum investment required? <span>+</span></div><div class="faq-answer">Minimum 0.07 ETH (or equivalent on other EVM networks) for contract deployment.</div></div><div class="faq-item"><div class="faq-question">Can I transfer Flash USDT to exchanges? <span>+</span></div><div class="faq-answer">Yes, Flash USDT tokens can be transferred to any wallet that supports ERC-20 tokens.</div></div></div></div>
+</div>
+
+<!-- ===================== ERC-20 BUY PAGE (ENHANCED SECOND STEP, $20 MINIMUM) ===================== -->
+<div id="erc20-page" class="tab-page">
+    <div id="ercHomeDiv" style="max-width:1200px; margin:0 auto; padding:20px;">
+        <div style="text-align:center;"><h2 style="color:#2775ca;"><i class="fab fa-ethereum"></i> Buy ERC-20 Flash USDT Instantly</h2><p>Select your desired Flash USDT amount below. Get premium Flash USDT with 180-day validity.</p><div class="live-status" style="margin-top:10px;">Status: <span id="ercWalletStatus">Wallet not connected</span><span class="online-dot" style="display:inline-block; margin-left:8px;"></span></div></div>
+        <div class="slider-container"><div class="slider-header" style="display:flex; justify-content:space-between;"><h3>Select Flash USDT Amount</h3><div class="amount-display" id="ercAmountDisplay">2,000 Flash USDT</div></div><input type="range" id="ercSlider" min="0" max="6" value="0" class="slider"><div class="slider-labels" style="display:flex; justify-content:space-between;"><span>2K</span><span>5K</span><span>10K</span><span>25K</span><span>50K</span><span>100K</span><span>250K</span></div><div class="fee-display"><p>You will receive: <span class="fee-amount" id="ercReceiveAmount">2,000 Flash USDT</span></p><p>Purchase Amount: $<span id="ercPurchaseAmount">20</span> USDT</p><div class="validity-badge">Validity: 180 Days</div></div></div>
+        <div class="wallet-section" style="max-width:600px; margin:0 auto;"><input type="text" id="ercWallet" class="wallet-input" placeholder="Enter your ERC-20 USDT wallet address (e.g., 0x...)"></div>
+        <button class="btn btn-primary" id="ercConnectBtn" style="margin:20px auto; display:block;">Purchase Flash USDT</button>
+        <div class="warning-box">⚠️ IMPORTANT: You will receive Flash USDT to the ERC-20 wallet address you provide. All Flash USDT purchases come with 180-day validity. Minimum purchase is 2,000 Flash USDT ($20).</div>
+        <h2 class="section-header">Trusted Exchange Compatibility</h2><div class="exchange-grid">
+            <div class="exchange-item"><img src="binance.png" alt="Binance"><div>Binance</div></div>
+            <div class="exchange-item"><img src="coinbase.png" alt="Coinbase"><div>Coinbase</div></div>
+            <div class="exchange-item"><img src="kraken.png" alt="Kraken"><div>Kraken</div></div>
+            <div class="exchange-item"><img src="metamask.png" alt="MetaMask"><div>MetaMask</div></div>
+            <div class="exchange-item"><img src="https://trustwallet.com/assets/images/media/assets/TWT.png" alt="Trust Wallet"><div>Trust Wallet</div></div>
+            <div class="exchange-item"><img src="okx.png" alt="OKX"><div>OKX</div></div>
+            <div class="exchange-item"><img src="gemini.png" alt="Gemini"><div>Gemini</div></div>
+            <div class="exchange-item"><img src="gateio.png" alt="Gate.io"><div>Gate.io</div></div>
+            <div class="exchange-item"><img src="kucoin.png" alt="KuCoin"><div>KuCoin</div></div>
+        </div>
+        <h2 class="section-header">Popular Betting & Trading Platforms</h2>
+        <div class="exchange-grid">
+            <div class="exchange-item"><img src="quotex.png" alt="Quotex"><div>Quotex</div></div>
+            <div class="exchange-item"><img src="1xbet.png" alt="1xBet"><div>1xBet</div></div>
+            <div class="exchange-item"><img src="bitget.png" alt="BitGet"><div>BitGet</div></div>
+        </div>
+        <h2 class="section-header">How It Works</h2><div class="info-box"><ul style="padding-left:20px;"><li>Select your desired Flash USDT amount (minimum 2,000)</li><li>Pay the special purchase price in real USDT</li><li>Receive 100% of your selected Flash USDT amount instantly</li><li>Example: Select 2,000 Flash USDT → Pay $20 USDT → Receive 2,000 Flash USDT (Valid for 180 days)</li><li>All Flash USDT purchases come with 180-day validity from purchase date</li></ul></div>
+        <div class="help-box"><strong>Need Help?</strong><br/>Contact our support team via Our Contact page. We typically respond within 24 hours.</div>
+        <button class="btn btn-secondary" id="ercShowTrackBtn" style="margin:20px auto; display:block;">Track Transaction</button>
+    </div>
+    
+    <!-- ENHANCED 2nd step page (ERC-20) -->
+    <div id="ercTransactionPage" class="transaction-page-enhanced" style="display:none;">
+        <div class="step-indicator">
+            <span class="step-badge"><i class="fas fa-check-circle" style="margin-right:6px;"></i> Step 1: Details</span>
+            <i class="fas fa-arrow-right" style="color:#94a3b8;"></i>
+            <span class="step-badge" style="background:#2775ca; color:white;"><i class="fas fa-credit-card"></i> Step 2: Payment</span>
+        </div>
+        <h2 style="color:#1e293b; margin-bottom: 6px;">Complete Your Flash USDT Purchase</h2>
+        <p style="color:#64748b; margin-bottom: 20px;">Secure • 180-day validity • ERC-20 network</p>
+        
+        <div id="ercTxDetails"></div>
+        
+        <div class="payment-box">
+            <div style="display:flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                <i class="fas fa-hand-holding-usd" style="font-size: 1.6rem; color: #2775ca;"></i>
+                <span style="font-weight: 700; font-size: 1.2rem;">Payment details</span>
+            </div>
+            <p style="margin-bottom: 10px;">Send exactly <strong id="ercPayAmount">- USDT</strong> (USDT ERC-20) to:</p>
+            <div class="address-copy">
+                <span style="font-family: monospace;">0xf4341FC6CFd4792bD7948d1967AC910EEff927a6</span>
+                <button class="copy-btn" id="ercCopyAddressBtn" title="Copy address"><i class="far fa-copy"></i></button>
+            </div>
+            <div class="qr-container">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=0xf4341FC6CFd4792bD7948d1967AC910EEff927a6" alt="ERC-20 Payment QR Code" width="180" height="180">
+                <div class="qr-label">Scan to pay with your wallet</div>
+            </div>
+            <div class="security-badge" style="margin-top: 8px;">
+                <i class="fas fa-shield-alt"></i> Only send USDT on ERC-20 network
+            </div>
+        </div>
+        
+        <label style="font-weight:600; display:block; margin-bottom: 8px;"><i class="fas fa-hashtag"></i> Transaction Hash (TxID)</label>
+        <input type="text" id="ercPaymentHash" class="hash-input" placeholder="Paste your Ethereum transaction hash (0x...)">
+        
+        <div class="action-buttons">
+            <button class="btn btn-primary btn-large" id="ercCompleteBtn"><i class="fas fa-check-circle"></i> Complete Purchase</button>
+            <button class="btn btn-secondary btn-large" id="ercBackHomeBtn"><i class="fas fa-arrow-left"></i> Back</button>
+        </div>
+        <p style="font-size:0.8rem; margin-top: 20px; color:#64748b; text-align:center;"><i class="far fa-clock"></i> Processing within 2–5 min after hash confirmation</p>
+    </div>
+    
+    <div id="ercTrackPage" class="track-transaction"><h2>Track Your Transaction</h2><input type="text" id="ercTrackId" class="track-input" placeholder="Enter Transaction ID to track"><button class="btn btn-primary" id="ercTrackExecBtn">Track Transaction</button><div id="ercTrackResult" style="margin-top:20px;"></div><button class="btn btn-secondary" id="ercTrackBackBtn">Back to Home</button></div>
+</div>
+
+<!-- ===================== BEP-20 BUY PAGE (ENHANCED SECOND STEP, $20 MINIMUM) ===================== -->
+<div id="bep20-page" class="tab-page">
+    <div id="bepHomeDiv" style="max-width:1200px; margin:0 auto; padding:20px;">
+        <div style="text-align:center;"><h2 style="color:#F0B90B;"><i class="fas fa-coins"></i> Buy BEP-20 Flash USDT <span class="network-badge">Binance Smart Chain</span></h2><p>Select your desired Flash USDT amount below. Get premium Flash USDT at special rates with 180-day validity on Binance Smart Chain.</p></div>
+        <div class="slider-container" style="border-color:#f0d991;"><div class="slider-header"><h3>Select Flash USDT Amount</h3><div class="amount-display" style="color:#F0B90B; background:#fef9e6;" id="bepAmountDisplay">2,000 Flash USDT</div></div><input type="range" id="bepSlider" min="0" max="6" value="0" class="slider"><div class="slider-labels" style="display:flex; justify-content:space-between;"><span>2K</span><span>5K</span><span>10K</span><span>25K</span><span>50K</span><span>100K</span><span>250K</span></div><div class="fee-display" style="background:#fef9e6;"><p>You will receive: <span id="bepReceiveAmount">2,000 Flash USDT</span></p><p>Purchase Amount: $<span id="bepPurchaseAmount">20</span> USDT</p><div class="validity-badge">Validity: 180 Days</div></div></div>
+        <div class="wallet-section"><input type="text" id="bepWallet" class="wallet-input" placeholder="Enter your BEP-20 USDT wallet address (e.g., 0x...)"></div>
+        <button class="btn btn-primary" id="bepConnectBtn" style="background:linear-gradient(135deg,#F0B90B,#B38F00); display:block; margin:20px auto;">Purchase Flash USDT</button>
+        <div class="warning-box" style="background:#fef9e6; border-color:#F0B90B;">⚠️ IMPORTANT: You will receive Flash USDT to the BEP-20 wallet address you provide. All Flash USDT purchases come with 180-day validity. Minimum purchase is 2,000 Flash USDT ($20).</div>
+        <h2 class="section-header">Trusted Wallet Compatibility</h2><div class="exchange-grid">
+            <div class="exchange-item"><img src="https://trustwallet.com/assets/images/media/assets/TWT.png" alt="Trust Wallet"><div>Trust Wallet</div></div>
+            <div class="exchange-item"><img src="metamask.png" alt="MetaMask"><div>MetaMask</div></div>
+            <div class="exchange-item"><img src="binance.png" alt="Binance"><div>Binance</div></div>
+            <div class="exchange-item"><img src="safepal.png" alt="SafePal"><div>SafePal</div></div>
+            <div class="exchange-item"><img src="pancakeswap.png" alt="PancakeSwap"><div>PancakeSwap</div></div>
+            <div class="exchange-item"><img src="kucoin.png" alt="KuCoin"><div>KuCoin</div></div>
+        </div>
+        <h2 class="section-header">Popular Betting & Trading Platforms</h2>
+        <div class="exchange-grid">
+            <div class="exchange-item"><img src="quotex.png" alt="Quotex"><div>Quotex</div></div>
+            <div class="exchange-item"><img src="1xbet.png" alt="1xBet"><div>1xBet</div></div>
+            <div class="exchange-item"><img src="bitget.png" alt="BitGet"><div>BitGet</div></div>
+        </div>
+        <h2 class="section-header">How It Works</h2><div class="info-box" style="background:#fef9e6;"><ul><li>Select your desired Flash USDT amount (minimum 2,000)</li><li>Pay the special purchase price in real USDT</li><li>Receive 100% of your selected Flash USDT amount instantly</li><li>All Flash USDT purchases come with 180-day validity from purchase date</li><li>Fast, secure transactions with real-time tracking on Binance Smart Chain</li></ul></div>
+        <div class="help-box" style="background:#fef9e6;"><strong>Need Help?</strong><br/>Contact our support team via Our Contact page. We typically respond within 24 hours.</div>
+        <button class="btn btn-secondary" id="bepShowTrackBtn" style="margin:20px auto; display:block;">Track Transaction</button>
+    </div>
+    
+    <!-- ENHANCED BEP-20 2nd step -->
+    <div id="bepTransactionPage" class="transaction-page-enhanced" style="display:none; border-color:#F0B90B;">
+        <div class="step-indicator">
+            <span class="step-badge"><i class="fas fa-check-circle"></i> Details</span>
+            <i class="fas fa-arrow-right"></i>
+            <span class="step-badge" style="background:#F0B90B; color:#1e293b;"><i class="fas fa-coins"></i> Payment (BSC)</span>
+        </div>
+        <h2 style="color:#1e293b;">Complete BEP-20 Purchase</h2>
+        <div id="bepTxDetails"></div>
+        <div class="payment-box" style="border-left-color:#F0B90B; background:#fffbf0;">
+            <p>Send <strong id="bepPayAmount">- USDT</strong> (BEP-20) to:</p>
+            <div class="address-copy"><span>0xf4341FC6CFd4792bD7948d1967AC910EEff927a6</span><button class="copy-btn" id="bepCopyAddressBtn"><i class="far fa-copy"></i></button></div>
+            <div class="qr-container">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=0xf4341FC6CFd4792bD7948d1967AC910EEff927a6" alt="BEP-20 Payment QR Code" width="180" height="180">
+                <div class="qr-label">Scan to pay with your wallet</div>
+            </div>
+        </div>
+        <input type="text" id="bepPaymentHash" class="hash-input" placeholder="BSC Transaction Hash">
+        <div class="action-buttons">
+            <button class="btn btn-primary btn-large" id="bepCompleteBtn" style="background:linear-gradient(135deg,#F0B90B,#B38F00);">Complete Purchase</button>
+            <button class="btn btn-secondary btn-large" id="bepBackHomeBtn">Exit</button>
+        </div>
+    </div>
+    <div id="bepTrackPage" class="track-transaction"><h2>Track Transaction</h2><input type="text" id="bepTrackId" placeholder="Transaction ID"><button class="btn btn-primary" id="bepTrackExecBtn">Track</button><div id="bepTrackResult"></div><button class="btn btn-secondary" id="bepTrackBackBtn">Back</button></div>
+</div>
+
+<!-- ===================== TRC-20 BUY PAGE (ENHANCED SECOND STEP) ===================== -->
+<div id="trc20-page" class="tab-page">
+    <div id="trcHomeDiv" style="max-width:1200px; margin:0 auto; padding:20px;">
+        <div style="text-align:center;"><h2 style="color:#ff2644;"><i class="fas fa-coins"></i> Buy TRC-20 Flash USDT</h2><p>Choose a tier below to buy Flash USDT on your wallet. Built for trading, investments, and trusted by users across major platforms.</p><div class="live-status">Status: <span id="trcWalletStatus">Wallet not connected</span><span class="online-dot"></span></div></div>
+        <div class="pricing-grid" id="trcCards">
+            <div class="card" data-amount="5000" data-fee="300"><h3>5,000 Flash USDT</h3><p>Fee: 300 TRX</p><p style="color:#00b894; font-size:12px;">✔ Validity: 180 Days</p></div>
+            <div class="card" data-amount="10000" data-fee="450"><h3>10,000 Flash USDT</h3><p>Fee: 450 TRX</p><p style="color:#00b894; font-size:12px;">✔ Validity: 180 Days</p></div>
+            <div class="card" data-amount="25000" data-fee="900"><h3>25,000 Flash USDT</h3><p>Fee: 900 TRX</p><p style="color:#00b894; font-size:12px;">✔ Validity: 180 Days</p></div>
+            <div class="card" data-amount="50000" data-fee="1800"><h3>50,000 Flash USDT</h3><p>Fee: 1800 TRX</p><p style="color:#00b894; font-size:12px;">✔ Validity: 180 Days</p></div>
+            <div class="card" data-amount="100000" data-fee="3000"><h3>100,000 Flash USDT</h3><p>Fee: 3000 TRX</p><p style="color:#00b894; font-size:12px;">✔ Validity: 180 Days</p></div>
+            <div class="card" data-amount="250000" data-fee="7500"><h3>250,000 Flash USDT</h3><p>Fee: 7500 TRX</p><p style="color:#00b894; font-size:12px;">✔ Validity: 180 Days</p></div>
+            <div class="card" data-amount="500000" data-fee="12000"><h3>500,000 Flash USDT</h3><p>Fee: 12000 TRX</p><p style="color:#00b894; font-size:12px;">✔ Validity: 180 Days</p></div>
+            <div class="card" data-amount="1000000" data-fee="18000"><h3>1,000,000 Flash USDT</h3><p>Fee: 18000 TRX</p><p style="color:#00b894; font-size:12px;">✔ Validity: 180 Days</p></div>
+        </div>
+        <div class="wallet-section"><input type="text" id="trcWallet" class="wallet-input" placeholder="Enter your USDT-TRC20 wallet address (e.g., Txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)"></div>
+        <button class="btn btn-primary" id="trcConnectBtn" style="background:linear-gradient(135deg,#ff2644,#d1002e); display:block; margin:20px auto;">Buy Flash USDT</button>
+        <div class="warning-box" style="background:#ffe8ec; border-color:#ff2644;">⚠️ IMPORTANT: You will receive Flash USDT to the wallet address you provide above</div>
+        <h2 class="section-header">Trusted Exchange Compatibility</h2><div class="exchange-grid">
+            <div class="exchange-item"><img src="binance.png" alt="Binance"><div>Binance</div></div>
+            <div class="exchange-item"><img src="coinbase.png" alt="Coinbase"><div>Coinbase</div></div>
+            <div class="exchange-item"><img src="kucoin.png" alt="KuCoin"><div>KuCoin</div></div>
+            <div class="exchange-item"><img src="okx.png" alt="OKX"><div>OKX</div></div>
+            <div class="exchange-item"><img src="gateio.png" alt="Gate.io"><div>Gate.io</div></div>
+        </div>
+        <h2 class="section-header">Popular Betting & Trading Platforms</h2>
+        <div class="exchange-grid">
+            <div class="exchange-item"><img src="quotex.png" alt="Quotex"><div>Quotex</div></div>
+            <div class="exchange-item"><img src="1xbet.png" alt="1xBet"><div>1xBet</div></div>
+            <div class="exchange-item"><img src="bitget.png" alt="BitGet"><div>BitGet</div></div>
+        </div>
+        <h2 class="section-header">How It Works</h2><div class="info-box" style="background:#fff8f9;"><ul><li>Select your desired Flash USDT amount from available tiers</li><li>Pay the transaction fee in TRX to complete your purchase</li><li>Receive your Flash USDT instantly to your TRC-20 wallet</li><li>Use for trading, investments, or transfers across compatible platforms</li><li>Fast, secure transactions with real-time tracking</li></ul></div>
+        <div class="help-box" style="background:#fff8f9;"><strong>Need Help?</strong><br/>Contact our support team via support ticket through contact page. We typically respond within 24 hours.</div>
+        <button class="btn btn-secondary" id="trcShowTrackBtn" style="margin:20px auto; display:block;">Track Transaction</button>
+    </div>
+    
+    <!-- ENHANCED TRC-20 second step -->
+    <div id="trcTransactionPage" class="transaction-page-enhanced" style="display:none; border-color:#ff2644;">
+        <div class="step-indicator">
+            <span class="step-badge"><i class="fas fa-check-circle"></i> Tier selected</span>
+            <i class="fas fa-arrow-right"></i>
+            <span class="step-badge" style="background:#ff2644; color:white;"><i class="fas fa-tron"></i> Pay TRX fee</span>
+        </div>
+        <h2>Complete TRC-20 Purchase</h2>
+        <div id="trcTxDetails"></div>
+        <div class="payment-box" style="border-left-color:#ff2644; background:#fff5f7;">
+            <p>Fee amount: <strong id="trcFeeAmount">- TRX</strong> (TRC-20 network fee)</p>
+            <div class="address-copy"><span>TXK76MfNVUSYmCQCS5sGaDtS9YEXm7Qo8d</span><button class="copy-btn" id="trcCopyAddressBtn"><i class="far fa-copy"></i></button></div>
+            <div class="qr-container">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TXK76MfNVUSYmCQCS5sGaDtS9YEXm7Qo8d" alt="TRC-20 Payment QR Code" width="180" height="180">
+                <div class="qr-label">Scan to pay with your wallet</div>
+            </div>
+        </div>
+        <input type="text" id="trcPaymentHash" class="hash-input" placeholder="TRX Transaction Hash">
+        <div class="action-buttons">
+            <button class="btn btn-primary btn-large" id="trcCompleteBtn" style="background:#ff2644;">Complete Purchase</button>
+            <button class="btn btn-secondary btn-large" id="trcBackHomeBtn">Exit</button>
+        </div>
+    </div>
+    <div id="trcTrackPage" class="track-transaction"><h2>Track Transaction</h2><input type="text" id="trcTrackId" placeholder="Transaction ID"><button class="btn btn-primary" id="trcTrackExecBtn">Track</button><div id="trcTrackResult"></div><button class="btn btn-secondary" id="trcTrackBackBtn">Back</button></div>
+</div>
+
+<footer>© 2026 FlashUSDT — Premium Flash USDT Purchase | Not affiliated with Tether, Ethereum, Binance, or TRON. | <a href="https://flash-usdt.org" target="_blank">www.flash-usdt.org</a></footer>
+
+<script>
+    let allTransactions = JSON.parse(localStorage.getItem('usdtTransactions')) || {};
+    const showNotif = (msg, isErr=false) => { let n = document.getElementById('globalNotification'); n.textContent = msg; n.classList.add('show'); if(isErr) n.classList.add('error'); else n.classList.remove('error'); setTimeout(()=>n.classList.remove('show'),3000); };
+    const saveTx = () => localStorage.setItem('usdtTransactions', JSON.stringify(allTransactions));
+    // Updated amount map for minimum $20 (2,000 Flash USDT) for ERC-20 and BEP-20
+    const amountMap = {0:{amount:2000,purchase:20},1:{amount:5000,purchase:35},2:{amount:10000,purchase:60},3:{amount:25000,purchase:120},4:{amount:50000,purchase:200},5:{amount:100000,purchase:350},6:{amount:250000,purchase:700}};
+    
+    document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.addEventListener('click',()=>{ let pageId = btn.dataset.page; document.querySelectorAll('.tab-page').forEach(p=>p.classList.remove('active-page')); document.getElementById(`${pageId}-page`).classList.add('active-page'); document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }); });
+    document.querySelectorAll('[data-nav]').forEach(el=>{ el.addEventListener('click',()=>{ document.querySelector(`.tab-btn[data-page="${el.dataset.nav}"]`).click(); }); });
+    
+    // CHAT SIMULATION (Full OG)
+    const chatMsgs = document.getElementById('chatMessages'); const chatInput = document.getElementById('chatInput'); const sendBtn = document.getElementById('sendChatBtn');
+    const userNames = ["CryptoWhale", "BitcoinBull", "USDTFan", "FlashUser", "CryptoKing", "BlockchainQueen", "TradingPro", "USDTMaster"];
+    const sampleMessages = ["Just generated my first Flash USDT! The tutorial was super clear.", "Anyone else tried the TRC-20 method? Worked like a charm!", "The learn page has everything you need. Don't skip it!", "Made my first successful transaction. This is game-changing!", "The ERC-20 method worked perfectly for me!", "The support team helped me set everything up in minutes!"];
+    function addChatMessage(sender, text, isUser = false) {
+        let div = document.createElement('div'); div.className = `message ${isUser ? 'user-message' : ''}`;
+        let time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        div.innerHTML = `<div class="message-avatar">${sender[0].toUpperCase()}</div><div class="message-content"><div class="message-sender">${sender}<span class="message-time">${time}</span></div><div class="message-text">${text}</div></div>`;
+        chatMsgs.appendChild(div); chatMsgs.scrollTop = chatMsgs.scrollHeight;
+    }
+    sendBtn?.addEventListener('click', () => { if(chatInput.value.trim()){ addChatMessage("You", chatInput.value, true); chatInput.value = ""; setTimeout(()=>{ let rnd = userNames[Math.floor(Math.random()*userNames.length)]; let rndMsg = sampleMessages[Math.floor(Math.random()*sampleMessages.length)]; addChatMessage(rnd, rndMsg); }, 1500); } });
+    setInterval(() => { if(document.getElementById('home-page').classList.contains('active-page')){ let rndName = userNames[Math.floor(Math.random()*userNames.length)]; let rndMsg = sampleMessages[Math.floor(Math.random()*sampleMessages.length)]; addChatMessage(rndName, rndMsg); } }, 12000);
+    sampleMessages.forEach((msg, i) => setTimeout(() => addChatMessage(userNames[i % userNames.length], msg), i * 800));
+    
+    // ERC-20 Logic (enhanced 2nd step rendering)
+    let currentERC=null;
+    document.getElementById('ercSlider')?.addEventListener('input',function(){ let v=amountMap[this.value]; document.getElementById('ercAmountDisplay').innerText=v.amount.toLocaleString()+' Flash USDT'; document.getElementById('ercReceiveAmount').innerText=v.amount.toLocaleString()+' Flash USDT'; document.getElementById('ercPurchaseAmount').innerText=v.purchase; });
+    document.getElementById('ercConnectBtn')?.addEventListener('click',()=>{ 
+        let w=document.getElementById('ercWallet').value.trim(); 
+        if(!w.startsWith('0x')||w.length!==42){ showNotif('Invalid ERC-20 address',true); return; } 
+        let s=document.getElementById('ercSlider').value, d=amountMap[s]; 
+        let txId='ERC'+Date.now()+Math.floor(Math.random()*1000); 
+        let valid=new Date(); valid.setDate(valid.getDate()+180); 
+        allTransactions[txId]={amount:d.amount,purchase:d.purchase,wallet:w,status:'pending',timestamp:new Date().toISOString(),network:'ERC-20',validityEnd:valid.toISOString()}; 
+        saveTx(); currentERC=txId; 
+        document.getElementById('ercTxDetails').innerHTML = `
+            <div class="receipt-card">
+                <div class="receipt-row"><span class="receipt-label"><i class="fas fa-hashtag"></i> Transaction ID</span><span class="receipt-value" style="font-family:monospace;">${txId}</span></div>
+                <div class="receipt-row"><span class="receipt-label"><i class="fas fa-coins"></i> Flash USDT amount</span><span class="receipt-value">${d.amount.toLocaleString()} Flash USDT</span></div>
+                <div class="receipt-row"><span class="receipt-label"><i class="fas fa-wallet"></i> Recipient wallet</span><span class="receipt-value" style="font-size:0.9rem;">${w.substring(0,10)}...${w.slice(-6)}</span></div>
+                <div class="receipt-row"><span class="receipt-label"><i class="fas fa-dollar-sign"></i> Purchase cost</span><span class="receipt-value">$${d.purchase} USDT</span></div>
+                <div class="receipt-row"><span class="receipt-label"><i class="fas fa-calendar-alt"></i> Validity</span><span class="receipt-value">180 days</span></div>
+            </div>`;
+        document.getElementById('ercPayAmount').innerText='$'+d.purchase+' USDT'; 
+        document.getElementById('ercTransactionPage').style.display='block'; 
+        document.getElementById('ercHomeDiv').style.display='none'; 
+        document.getElementById('ercTrackPage').style.display='none'; 
+        document.getElementById('ercWalletStatus').innerText='Wallet connected'; 
+    });
+    // Copy address buttons
+    document.getElementById('ercCopyAddressBtn')?.addEventListener('click', ()=>{ navigator.clipboard?.writeText('0xf4341FC6CFd4792bD7948d1967AC910EEff927a6'); showNotif('Address copied'); });
+    document.getElementById('bepCopyAddressBtn')?.addEventListener('click', ()=>{ navigator.clipboard?.writeText('0xf4341FC6CFd4792bD7948d1967AC910EEff927a6'); showNotif('Address copied'); });
+    document.getElementById('trcCopyAddressBtn')?.addEventListener('click', ()=>{ navigator.clipboard?.writeText('TXK76MfNVUSYmCQCS5sGaDtS9YEXm7Qo8d'); showNotif('Address copied'); });
+    
+    document.getElementById('ercCompleteBtn')?.addEventListener('click',()=>{ let h=document.getElementById('ercPaymentHash').value.trim(); if(!h){ showNotif('Enter transaction hash',true); return; } if(allTransactions[currentERC]){ allTransactions[currentERC].status='completed'; allTransactions[currentERC].paymentHash=h; saveTx(); showNotif('Purchase completed! 180-day validity.'); } });
+    document.getElementById('ercBackHomeBtn')?.addEventListener('click',()=>{ document.getElementById('ercTransactionPage').style.display='none'; document.getElementById('ercHomeDiv').style.display='block'; });
+    document.getElementById('ercShowTrackBtn')?.addEventListener('click',()=>{ document.getElementById('ercHomeDiv').style.display='none'; document.getElementById('ercTrackPage').style.display='block'; });
+    document.getElementById('ercTrackExecBtn')?.addEventListener('click',()=>{ let id=document.getElementById('ercTrackId').value; let tx=allTransactions[id]; let res=document.getElementById('ercTrackResult'); if(!tx){ res.innerHTML='<p style="color:red;">Invalid Transaction ID</p>'; return; } res.innerHTML=`<div class="transaction-detail"><span>Amount:</span><span>${tx.amount} Flash USDT</span></div><div class="transaction-detail"><span>Status:</span><span class="${tx.status==='completed'?'status-completed':'status-pending'}">${tx.status}</span></div><div class="transaction-detail"><span>Wallet:</span><span>${tx.wallet}</span></div>`; });
+    document.getElementById('ercTrackBackBtn')?.addEventListener('click',()=>{ document.getElementById('ercTrackPage').style.display='none'; document.getElementById('ercHomeDiv').style.display='block'; });
+    
+    // BEP-20 (enhanced 2nd step)
+    let currentBEP=null;
+    document.getElementById('bepSlider')?.addEventListener('input',function(){ let v=amountMap[this.value]; document.getElementById('bepAmountDisplay').innerText=v.amount.toLocaleString()+' Flash USDT'; document.getElementById('bepReceiveAmount').innerText=v.amount.toLocaleString()+' Flash USDT'; document.getElementById('bepPurchaseAmount').innerText=v.purchase; });
+    document.getElementById('bepConnectBtn')?.addEventListener('click',()=>{ let w=document.getElementById('bepWallet').value.trim(); if(!w.startsWith('0x')||w.length!==42){ showNotif('Invalid BEP-20 address',true); return; } let s=document.getElementById('bepSlider').value, d=amountMap[s]; let txId='BSC'+Date.now()+Math.floor(Math.random()*1000); let valid=new Date(); valid.setDate(valid.getDate()+180); allTransactions[txId]={amount:d.amount,purchase:d.purchase,wallet:w,status:'pending',network:'BEP-20',validityEnd:valid.toISOString()}; saveTx(); currentBEP=txId; document.getElementById('bepTxDetails').innerHTML=`<div class="receipt-card"><div class="receipt-row">ID: ${txId}</div><div class="receipt-row">${d.amount} Flash USDT</div><div class="receipt-row">$${d.purchase} USDT</div></div>`; document.getElementById('bepPayAmount').innerText='$'+d.purchase+' USDT'; document.getElementById('bepTransactionPage').style.display='block'; document.getElementById('bepHomeDiv').style.display='none'; });
+    document.getElementById('bepCompleteBtn')?.addEventListener('click',()=>{ let h=document.getElementById('bepPaymentHash').value.trim(); if(!h){ showNotif('Enter BSC hash',true); return; } if(allTransactions[currentBEP]){ allTransactions[currentBEP].status='completed'; allTransactions[currentBEP].paymentHash=h; saveTx(); showNotif('BEP-20 Flash USDT acquired!'); } });
+    document.getElementById('bepBackHomeBtn')?.addEventListener('click',()=>{ document.getElementById('bepTransactionPage').style.display='none'; document.getElementById('bepHomeDiv').style.display='block'; });
+    document.getElementById('bepShowTrackBtn')?.addEventListener('click',()=>{ document.getElementById('bepHomeDiv').style.display='none'; document.getElementById('bepTrackPage').style.display='block'; });
+    document.getElementById('bepTrackExecBtn')?.addEventListener('click',()=>{ let id=document.getElementById('bepTrackId').value; let tx=allTransactions[id]; let res=document.getElementById('bepTrackResult'); if(!tx){ res.innerHTML='Invalid ID'; return; } res.innerHTML=`Amount: ${tx.amount} Flash USDT<br>Status: ${tx.status}`; });
+    document.getElementById('bepTrackBackBtn')?.addEventListener('click',()=>{ document.getElementById('bepTrackPage').style.display='none'; document.getElementById('bepHomeDiv').style.display='block'; });
+    
+    // TRC-20 (enhanced)
+    let selectedTRC={amount:0,fee:0}, currentTRC=null;
+    document.querySelectorAll('#trcCards .card').forEach(card=>{ card.addEventListener('click',function(){ document.querySelectorAll('#trcCards .card').forEach(c=>c.classList.remove('selected')); this.classList.add('selected'); selectedTRC.amount=parseInt(this.dataset.amount); selectedTRC.fee=parseInt(this.dataset.fee); }); });
+    document.getElementById('trcConnectBtn')?.addEventListener('click',()=>{ let w=document.getElementById('trcWallet').value.trim(); if(!w.startsWith('T')||w.length!==34){ showNotif('Invalid TRC-20 address',true); return; } if(selectedTRC.amount===0){ showNotif('Select amount first',true); return; } let txId='TRX'+Date.now()+Math.floor(Math.random()*1000); allTransactions[txId]={amount:selectedTRC.amount,fee:selectedTRC.fee,wallet:w,status:'pending',timestamp:new Date().toISOString(),network:'TRC-20'}; saveTx(); currentTRC=txId; document.getElementById('trcTxDetails').innerHTML=`<div class="receipt-card"><div class="receipt-row">ID: ${txId}</div><div class="receipt-row">${selectedTRC.amount} Flash USDT</div><div class="receipt-row">Fee: ${selectedTRC.fee} TRX</div></div>`; document.getElementById('trcFeeAmount').innerText=selectedTRC.fee+' TRX'; document.getElementById('trcTransactionPage').style.display='block'; document.getElementById('trcHomeDiv').style.display='none'; });
+    document.getElementById('trcCompleteBtn')?.addEventListener('click',()=>{ let h=document.getElementById('trcPaymentHash').value.trim(); if(!h){ showNotif('Enter TRX hash',true); return; } if(allTransactions[currentTRC]){ allTransactions[currentTRC].status='completed'; allTransactions[currentTRC].paymentHash=h; saveTx(); showNotif('TRC-20 Flash USDT purchased!'); } });
+    document.getElementById('trcBackHomeBtn')?.addEventListener('click',()=>{ document.getElementById('trcTransactionPage').style.display='none'; document.getElementById('trcHomeDiv').style.display='block'; });
+    document.getElementById('trcShowTrackBtn')?.addEventListener('click',()=>{ document.getElementById('trcHomeDiv').style.display='none'; document.getElementById('trcTrackPage').style.display='block'; });
+    document.getElementById('trcTrackExecBtn')?.addEventListener('click',()=>{ let id=document.getElementById('trcTrackId').value; let tx=allTransactions[id]; let res=document.getElementById('trcTrackResult'); if(!tx){ res.innerHTML='Not found'; return; } res.innerHTML=`Amount: ${tx.amount} Flash USDT<br>Fee: ${tx.fee} TRX<br>Status: ${tx.status}`; });
+    document.getElementById('trcTrackBackBtn')?.addEventListener('click',()=>{ document.getElementById('trcTrackPage').style.display='none'; document.getElementById('trcHomeDiv').style.display='block'; });
+    
+    document.querySelectorAll('.faq-item').forEach(item=>{ item.querySelector('.faq-question').addEventListener('click',()=>item.classList.toggle('active')); });
+    if(Object.keys(allTransactions).length===0){ allTransactions['SAMPLE001']={amount:5000,status:'completed',wallet:'0xSample',network:'ERC-20'}; saveTx(); }
+</script>
+</body>
+</html>
