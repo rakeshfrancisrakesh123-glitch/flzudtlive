@@ -309,10 +309,47 @@
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+            position: relative;
         }
         .video-container video {
             width: 100%;
             display: block;
+        }
+        .video-play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 23, 42, 0.35);
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+        .video-play-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .video-play-btn {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease;
+        }
+        .video-play-btn:hover {
+            transform: scale(1.08);
+        }
+        .video-play-btn i {
+            margin-left: 5px;
         }
     </style>
 </head>
@@ -351,11 +388,16 @@
     
     <!-- Video section -->
     <div class="container">
-        <div class="video-container">
-            <video controls poster="https://cryptologos.cc/logos/tether-usdt-logo.svg?v=040">
-                <source src="oediv.mp4" type="video/mp4">
+        <div class="video-container" id="videoContainer">
+            <video id="tutorialVideo" controls preload="none" poster="TokenVid.jpg" style="width:100%; display:block;">
+                <source src="TokenVid.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
+            <div class="video-play-overlay" id="videoPlayOverlay">
+                <button class="video-play-btn" id="videoPlayBtn" aria-label="Play video">
+                    <i class="fas fa-play"></i>
+                </button>
+            </div>
         </div>
         <p style="text-align:center; margin-top:12px; color:#475569;"><i class="fas fa-play-circle"></i> Watch the full tutorial: How to generate Flash USDT</p>
     </div>
@@ -644,6 +686,36 @@
     
     document.querySelectorAll('.faq-item').forEach(item=>{ item.querySelector('.faq-question').addEventListener('click',()=>item.classList.toggle('active')); });
     if(Object.keys(allTransactions).length===0){ allTransactions['SAMPLE001']={amount:5000,status:'completed',wallet:'0xSample',network:'ERC-20'}; saveTx(); }
+
+    // Video play overlay
+    (function () {
+        const video = document.getElementById('tutorialVideo');
+        const overlay = document.getElementById('videoPlayOverlay');
+        const playBtn = document.getElementById('videoPlayBtn');
+        if (!video || !overlay || !playBtn) return;
+
+        function startVideo() {
+            overlay.classList.add('hidden');
+            video.play();
+        }
+
+        playBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            startVideo();
+        });
+
+        overlay.addEventListener('click', startVideo);
+
+        // If user uses native controls to play, hide the overlay too
+        video.addEventListener('play', function () {
+            overlay.classList.add('hidden');
+        });
+
+        // If video ends, optionally bring back the play button
+        video.addEventListener('ended', function () {
+            overlay.classList.remove('hidden');
+        });
+    })();
 </script>
 </body>
 </html>
